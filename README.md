@@ -1,4 +1,4 @@
-This is my web template for firestore
+This is my web template for vite + hono + react + tailwindcss + shadcn/ui + firestore
 
 1. Vite: 
 choose current folder, ignore files, install
@@ -153,3 +153,18 @@ createRoot(document.getElementById('root')!).render(
 ```
 
 more info [react-router data](https://reactrouter.com/start/data/routing)
+
+8. Firebase
+
+``` sh
+npm install firebase
+```
+create /src/server/config.ts
+``` ts 
+export const apiKey = "...";
+export const authDomain = "...";
+export const projectId = "...";
+export const storageBucket = "...";
+export const messagingSenderId = "...";
+export const appId = "...";
+```
