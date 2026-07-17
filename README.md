@@ -159,12 +159,22 @@ more info [react-router data](https://reactrouter.com/start/data/routing)
 ``` sh
 npm install firebase
 ```
-create /src/server/config.ts
+create .dev.vars
 ``` ts 
-export const apiKey = "...";
-export const authDomain = "...";
-export const projectId = "...";
-export const storageBucket = "...";
-export const messagingSenderId = "...";
-export const appId = "...";
+APIKEY = "...";
+AUTHDOMAIN = "...";
+PROJECTID = "...";
+STORAGEBUCKET = "...";
+MESSAGINGSENDERID = "...";
+APPID = "...";
+```
+
+i needed to add this to ./tsconfig.app.json to get Env in hono bindings
+``` json
+  "include": ["src",  "worker-configuration.d.ts"]
+```
+
+Change deploy to use this secret file in package.json
+``` json
+    "deploy": "npm run build && wrangler deploy --secrets-file .dev.vars"
 ```
